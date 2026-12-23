@@ -1,10 +1,10 @@
 {
   "domain": "blyclimate",
   "name": "[B]lyClimate",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "documentation": "https://www.home-assistant.io/",
   "dependencies": [],
-  "codeowners": ["Dennis [B]"],
+  "codeowners": ["@DennisBly"],
   "requirements": [],
   "config_flow": true,
   "iot_class": "local_push"
