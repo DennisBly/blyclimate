@@ -62,6 +62,10 @@ class BlyClimateCoordinator(DataUpdateCoordinator):
                 if state is None:
                     continue
 
+                # Sensoren ohne gültigen Zustand ignorieren
+                if state.state in ("unknown", "unavailable"):
+                    continue
+
                 device_class = state.attributes.get("device_class")
 
                 if device_class == "temperature":
@@ -115,8 +119,6 @@ async def async_setup_entry(
 ):
 
     coordinator = BlyClimateCoordinator(hass)
-
-    await coordinator.async_refresh()
 
     hass.data.setdefault(DOMAIN, {})
     hass.data[DOMAIN][entry.entry_id] = coordinator
@@ -179,18 +181,17 @@ async def async_setup_entry(
         if not entity_id:
             return
 
-        for device in coordinator.data.values():
+        # Nur Änderungen an normalen Sensoren berücksichtigen
+        if not entity_id.startswith("sensor."):
+            return
 
-            if entity_id in (
-                device["temperature"],
-                device["humidity"],
-            ):
+        # Vollständigen Scan erneut durchführen.
+        # Dadurch werden auch bisher unbekannte Geräte erkannt,
+        # deren Sensoren erst später verfügbar werden.
 
-                coordinator.async_set_updated_data(
-                    coordinator.data
-                )
-
-                return
+        hass.async_create_task(
+            coordinator.async_refresh()
+        )
 
     unsub_state = hass.bus.async_listen(
         EVENT_STATE_CHANGED,
@@ -198,6 +199,12 @@ async def async_setup_entry(
     )
 
     entry.async_on_unload(unsub_state)
+
+    # -------------------------------------------------
+    # ERSTER SCAN
+    # -------------------------------------------------
+
+    await coordinator.async_refresh()
 
     # -------------------------------------------------
     # SENSOR-PLATTFORM
