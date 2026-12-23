@@ -1,0 +1,15 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "[B]lyClimate",
+        "description": "Automatically discovers temperature and humidity sensors and creates calculated sensors."
+      }
+    },
+    "abort": {
+      "already_configured": {
+        "message": "BlyClimate is already configured."
+      }
+    }
+  }
+}

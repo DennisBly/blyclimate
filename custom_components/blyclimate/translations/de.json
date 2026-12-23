@@ -1,0 +1,15 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "[B]lyClimate",
+        "description": "Erkennt automatisch Temperatur- und Luftfeuchtigkeitssensoren und erstellt zusätzliche berechnete Sensoren."
+      }
+    },
+    "abort": {
+      "already_configured": {
+        "message": "BlyClimate ist bereits eingerichtet."
+      }
+    }
+  }
+}
